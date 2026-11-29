@@ -30,7 +30,7 @@
 
     <vertx.version>5.2.3</vertx.version>
     <lombok.version>1.18.48</lombok.version>
-    <postgres.version>42.7.14</postgres.version>
+    <postgres.version>42.7.15</postgres.version>
 
     <!--
       Latest liquibase versions have a different license that is not open source software (OSS):
