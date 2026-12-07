@@ -35,7 +35,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import lombok.SneakyThrows;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.inventory.domain.items.Item;
 import org.folio.inventory.domain.items.ItemStatusName;
 import org.folio.inventory.support.http.client.Response;
@@ -1599,7 +1599,7 @@ public class HoldingsUpdateOwnershipApiTest extends ConsortiumApiTests {
 
     // 201 means created; 422 means already exists in this test environment.
     assertTrue(createLocationResponse.statusCode() == HttpStatus.SC_CREATED
-               || createLocationResponse.statusCode() == HttpStatus.SC_UNPROCESSABLE_ENTITY);
+               || createLocationResponse.statusCode() == HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @SneakyThrows

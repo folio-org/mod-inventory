@@ -5,6 +5,9 @@ import static io.vertx.core.Future.succeededFuture;
 import static io.vertx.core.buffer.Buffer.buffer;
 import static java.lang.String.format;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.folio.HttpStatus.SC_BAD_REQUEST;
+import static org.folio.HttpStatus.SC_CREATED;
+import static org.folio.HttpStatus.SC_OK;
 import static org.folio.dataimport.util.marc.MarcConstants.FIELD_999;
 import static org.folio.dataimport.util.marc.MarcConstants.INDICATOR_F;
 import static org.folio.dataimport.util.marc.MarcConstants.SUBFIELD_I;
@@ -31,7 +34,6 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
 import java.util.function.Consumer;
-import org.apache.http.HttpStatus;
 import org.folio.MappingMetadataDto;
 import org.folio.inventory.common.Context;
 import org.folio.inventory.common.domain.Failure;
@@ -395,7 +397,7 @@ class UpdateInstanceIngressEventHandlerUnitTest {
     doReturn(sourceStorageClient).when(handler).getSourceStorageClient(any(), any(), any(), any(), any());
     var snapshot = new Snapshot().withJobExecutionId(UUID.randomUUID().toString());
     doReturn(succeededFuture(snapshot)).when(snapshotService).postSnapshotInSrsAndHandleResponse(any(), any());
-    var sourceStorageHttpResponse = buildHttpResponseWithBuffer(HttpStatus.SC_BAD_REQUEST);
+    var sourceStorageHttpResponse = buildHttpResponseWithBuffer(SC_BAD_REQUEST);
     doReturn(succeededFuture(sourceStorageHttpResponse)).when(sourceStorageClient)
       .getSourceStorageRecordsFormattedById(any(), any());
     doReturn(succeededFuture(sourceStorageHttpResponse)).when(sourceStorageClient)
@@ -445,10 +447,10 @@ class UpdateInstanceIngressEventHandlerUnitTest {
     var snapshot = new Snapshot().withJobExecutionId(UUID.randomUUID().toString());
     doReturn(succeededFuture(snapshot)).when(snapshotService).postSnapshotInSrsAndHandleResponse(any(), any());
     var existedRecordResponse =
-      buildHttpResponseWithBuffer(buffer("{\"id\":\"5e525f1e-d373-4a07-9aff-b80856bacfef\"}"), HttpStatus.SC_OK);
+      buildHttpResponseWithBuffer(buffer("{\"id\":\"5e525f1e-d373-4a07-9aff-b80856bacfef\"}"), SC_OK);
     doReturn(succeededFuture(existedRecordResponse)).when(sourceStorageClient)
       .getSourceStorageRecordsFormattedById(any(), any());
-    var sourceStorageHttpResponse = buildHttpResponseWithBuffer(HttpStatus.SC_BAD_REQUEST);
+    var sourceStorageHttpResponse = buildHttpResponseWithBuffer(SC_BAD_REQUEST);
     doReturn(succeededFuture(sourceStorageHttpResponse)).when(sourceStorageClient)
       .putSourceStorageRecordsGenerationById(any(), any());
 
@@ -493,14 +495,14 @@ class UpdateInstanceIngressEventHandlerUnitTest {
       .getExistingPrecedingSucceedingTitles(any(), any());
     doReturn(succeededFuture()).when(precedingSucceedingTitlesHelper).deletePrecedingSucceedingTitles(any(), any());
     doReturn(sourceStorageClient).when(handler).getSourceStorageClient(any(), any(), any(), any(), any());
-    var snapshotHttpResponse = buildHttpResponseWithBuffer(HttpStatus.SC_CREATED);
+    var snapshotHttpResponse = buildHttpResponseWithBuffer(SC_CREATED);
     doReturn(succeededFuture(snapshotHttpResponse)).when(sourceStorageSnapshotsClient)
       .postSourceStorageSnapshots(any());
     var existedRecordResponse =
-      buildHttpResponseWithBuffer(Buffer.buffer("{\"id\":\"5e525f1e-d373-4a07-9aff-b80856bacfef\"}"), HttpStatus.SC_OK);
+      buildHttpResponseWithBuffer(Buffer.buffer("{\"id\":\"5e525f1e-d373-4a07-9aff-b80856bacfef\"}"), SC_OK);
     doReturn(succeededFuture(existedRecordResponse)).when(sourceStorageClient)
       .getSourceStorageRecordsFormattedById(any(), any());
-    var sourceStorageHttpResponse = buildHttpResponseWithBuffer(HttpStatus.SC_OK);
+    var sourceStorageHttpResponse = buildHttpResponseWithBuffer(SC_OK);
     doReturn(succeededFuture(sourceStorageHttpResponse)).when(sourceStorageClient)
       .putSourceStorageRecordsGenerationById(any(), any());
     var expectedMessage = "CreatePrecedingSucceedingTitles failure";
@@ -557,10 +559,10 @@ class UpdateInstanceIngressEventHandlerUnitTest {
     doReturn(succeededFuture()).when(precedingSucceedingTitlesHelper).deletePrecedingSucceedingTitles(any(), any());
     doReturn(sourceStorageClient).when(handler).getSourceStorageClient(any(), any(), any(), any(), any());
     var existedRecordResponse =
-      buildHttpResponseWithBuffer(Buffer.buffer("{\"matchedId\":\"" + initialSrsId + "\"}"), HttpStatus.SC_OK);
+      buildHttpResponseWithBuffer(Buffer.buffer("{\"matchedId\":\"" + initialSrsId + "\"}"), SC_OK);
     doReturn(succeededFuture(existedRecordResponse)).when(sourceStorageClient)
       .getSourceStorageRecordsFormattedById(any(), any());
-    var sourceStorageHttpResponse = buildHttpResponseWithBuffer(HttpStatus.SC_OK);
+    var sourceStorageHttpResponse = buildHttpResponseWithBuffer(SC_OK);
     doReturn(succeededFuture(sourceStorageHttpResponse)).when(sourceStorageClient)
       .putSourceStorageRecordsGenerationById(any(), any());
     doReturn(succeededFuture()).when(precedingSucceedingTitlesHelper).createPrecedingSucceedingTitles(any(), any());

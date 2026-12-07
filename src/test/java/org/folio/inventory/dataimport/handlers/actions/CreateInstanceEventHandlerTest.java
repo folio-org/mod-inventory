@@ -4,7 +4,6 @@ import static com.github.tomakehurst.wiremock.client.WireMock.get;
 import static io.vertx.core.buffer.Buffer.buffer;
 import static java.lang.String.format;
 import static java.util.concurrent.CompletableFuture.completedStage;
-import static org.apache.http.HttpStatus.SC_CREATED;
 import static org.folio.ActionProfile.FolioRecord.INSTANCE;
 import static org.folio.ActionProfile.FolioRecord.MARC_BIBLIOGRAPHIC;
 import static org.folio.DataImportEventTypes.DI_INCOMING_MARC_BIB_RECORD_PARSED;
@@ -63,9 +62,9 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.function.Consumer;
-import org.apache.http.HttpStatus;
 import org.folio.ActionProfile;
 import org.folio.DataImportEventPayload;
+import org.folio.HttpStatus;
 import org.folio.JobProfile;
 import org.folio.MappingMetadataDto;
 import org.folio.MappingProfile;
@@ -534,7 +533,7 @@ class CreateInstanceEventHandlerTest extends BaseWireMockTest {
              }
       """
     );
-    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, SC_CREATED);
+    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, HttpStatus.SC_CREATED);
     when(sourceStorageClient.postSourceStorageRecords(any())).thenReturn(Future.succeededFuture(resp));
 
     DataImportEventPayload dataImportEventPayload = new DataImportEventPayload()
@@ -592,7 +591,7 @@ class CreateInstanceEventHandlerTest extends BaseWireMockTest {
     MappingManager.registerReaderFactory(fakeReaderFactory);
     MappingManager.registerWriterFactory(new InstanceWriterFactory());
 
-    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(Buffer.buffer("{}"), SC_CREATED);
+    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(Buffer.buffer("{}"), HttpStatus.SC_CREATED);
     when(sourceStorageClient.postSourceStorageRecords(any())).thenReturn(Future.succeededFuture(resp));
 
     HashMap<String, String> context = new HashMap<>();
@@ -760,7 +759,7 @@ class CreateInstanceEventHandlerTest extends BaseWireMockTest {
         }
       }
       """);
-    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, SC_CREATED);
+    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, HttpStatus.SC_CREATED);
     when(sourceStorageClient.postSourceStorageRecords(any())).thenReturn(Future.succeededFuture(resp));
 
     DataImportEventPayload dataImportEventPayload = new DataImportEventPayload()
@@ -984,7 +983,7 @@ class CreateInstanceEventHandlerTest extends BaseWireMockTest {
               "state": "ACTUAL"
             }
       """);
-    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, SC_CREATED);
+    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, HttpStatus.SC_CREATED);
     when(sourceStorageClient.postSourceStorageRecords(any())).thenReturn(Future.succeededFuture(resp));
 
     DataImportEventPayload dataImportEventPayload = new DataImportEventPayload()
@@ -1151,7 +1150,7 @@ class CreateInstanceEventHandlerTest extends BaseWireMockTest {
         }
       }
       """);
-    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, SC_CREATED);
+    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, HttpStatus.SC_CREATED);
     when(sourceStorageClient.postSourceStorageRecords(any())).thenReturn(Future.succeededFuture(resp));
 
     DataImportEventPayload dataImportEventPayload = new DataImportEventPayload()
@@ -1323,7 +1322,7 @@ class CreateInstanceEventHandlerTest extends BaseWireMockTest {
         }
       }
       """);
-    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, SC_CREATED);
+    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, HttpStatus.SC_CREATED);
     when(sourceStorageClient.postSourceStorageRecords(any())).thenReturn(Future.succeededFuture(resp));
 
     DataImportEventPayload dataImportEventPayload = new DataImportEventPayload()
@@ -1633,7 +1632,7 @@ class CreateInstanceEventHandlerTest extends BaseWireMockTest {
         }
       }
       """);
-    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, SC_CREATED);
+    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(buffer, HttpStatus.SC_CREATED);
     when(sourceStorageClient.postSourceStorageRecords(any())).thenReturn(Future.succeededFuture(resp));
 
     DataImportEventPayload dataImportEventPayload = new DataImportEventPayload()
@@ -1694,7 +1693,7 @@ class CreateInstanceEventHandlerTest extends BaseWireMockTest {
   void shouldNotProcessEventIfRecordContains999field() {
     var recordId = UUID.randomUUID().toString();
 
-    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(Buffer.buffer("{}"), SC_CREATED);
+    HttpResponse<Buffer> resp = buildHttpResponseWithBuffer(Buffer.buffer("{}"), HttpStatus.SC_CREATED);
     when(sourceStorageClient.postSourceStorageRecords(any())).thenReturn(Future.succeededFuture(resp));
 
     var context = new HashMap<String, String>();
@@ -1890,6 +1889,6 @@ class CreateInstanceEventHandlerTest extends BaseWireMockTest {
   }
 
   private Response createdResponse() {
-    return new Response(SC_CREATED, null, null, null);
+    return new Response(HttpStatus.SC_CREATED, null, null, null);
   }
 }

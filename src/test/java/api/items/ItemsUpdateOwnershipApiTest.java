@@ -39,7 +39,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 import lombok.SneakyThrows;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.inventory.domain.items.ItemStatusName;
 import org.folio.inventory.support.http.client.Response;
 import org.joda.time.DateTime;
