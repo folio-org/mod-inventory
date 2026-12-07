@@ -30,7 +30,7 @@
 
     <vertx.version>5.2.3</vertx.version>
     <lombok.version>1.18.48</lombok.version>
-    <postgres.version>42.7.14</postgres.version>
+    <postgres.version>42.7.15</postgres.version>
 
     <!--
       Latest liquibase versions have a different license that is not open source software (OSS):
@@ -49,10 +49,10 @@
     <testcontainers.version>2.0.5</testcontainers.version>
     <junit-bom.version>6.1.3</junit-bom.version>
     <hamcrest.version>3.0</hamcrest.version>
-    <awaitility.version>4.3.0</awaitility.version>
-    <rest-assured.version>6.3.0</rest-assured.version>
+    <awaitility.version>4.4.0</awaitility.version>
+    <rest-assured.version>7.0.0</rest-assured.version>
     <wiremock.version>3.13.2</wiremock.version>
-    <mockito-core.version>5.24.0</mockito-core.version>
+    <mockito-core.version>5.25.0</mockito-core.version>
     <mockito-inline.version>5.2.0</mockito-inline.version>
     <byte-buddy.version>1.18.17</byte-buddy.version>
     <json-path-assert.version>3.0.0</json-path-assert.version>
@@ -69,7 +69,7 @@
     <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
     <maven-checkstyle-plugin.version>3.6.0</maven-checkstyle-plugin.version>
     <folio-java-checkstyle.version>1.2.0</folio-java-checkstyle.version>
-    <checkstyle.version>14.4.0</checkstyle.version>
+    <checkstyle.version>14.5.0</checkstyle.version>
   </properties>
 
   <dependencyManagement>
