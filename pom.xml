@@ -41,7 +41,7 @@
     <liquibase.version>4.33.0</liquibase.version>
     <kafkaclients.version>4.4.0</kafkaclients.version>
     <log4j.version>2.26.1</log4j.version>
-    <joda-time.version>2.15.1</joda-time.version>
+    <joda-time.version>2.15.2</joda-time.version>
     <caffeine.version>3.3.1</caffeine.version>
     <guava.version>33.8.0-jre</guava.version>
     <commons-lang3.version>3.22.0</commons-lang3.version>
@@ -51,7 +51,7 @@
     <hamcrest.version>3.0</hamcrest.version>
     <awaitility.version>4.4.0</awaitility.version>
     <rest-assured.version>7.0.0</rest-assured.version>
-    <wiremock.version>3.13.2</wiremock.version>
+    <wiremock.version>3.13.3</wiremock.version>
     <mockito-core.version>5.25.0</mockito-core.version>
     <mockito-inline.version>5.2.0</mockito-inline.version>
     <byte-buddy.version>1.18.17</byte-buddy.version>
